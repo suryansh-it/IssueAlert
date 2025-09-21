@@ -1,0 +1,7 @@
+{
+  "python.defaultInterpreterPath": "D:/Dev/issueAlert/.venv/Scripts/python.exe",
+  "python.analysis.extraPaths": [
+    "${workspaceFolder}/nlp_service"
+  ],
+  "python.analysis.diagnosticMode": "workspace"
+}

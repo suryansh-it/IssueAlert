@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IssueGuard - GitHub Extension Demo</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="main-nav">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-shield-alt"></i>
+                <span>IssueGuard Demo</span>
+            </div>
+            <div class="nav-links">
+                <button class="nav-btn active" data-view="issues-list">Issues List</button>
+                <button class="nav-btn" data-view="issue-detail">Issue Detail</button>
+                <button class="nav-btn" data-view="extension-popup">Extension Popup</button>
+                <button class="nav-btn" data-view="settings">Settings</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- GitHub Issues List View -->
+    <div id="issues-list" class="view-container active">
+        <div class="github-container">
+            <div class="github-header">
+                <div class="breadcrumb">
+                    <i class="fab fa-github"></i>
+                    <span>facebook / react</span>
+                </div>
+                <div class="github-tabs">
+                    <a href="#" class="tab">Code</a>
+                    <a href="#" class="tab active">Issues <span class="badge">1.2k</span></a>
+                    <a href="#" class="tab">Pull requests <span class="badge">89</span></a>
+                </div>
+            </div>
+
+            <div class="issues-header">
+                <div class="issues-filters">
+                    <button class="filter-btn active">
+                        <i class="fas fa-exclamation-circle"></i>
+                        Open <span class="count">1,247</span>
+                    </button>
+                    <button class="filter-btn">
+                        <i class="fas fa-check-circle"></i>
+                        Closed <span class="count">8,432</span>
+                    </button>
+                </div>
+                <button class="new-issue-btn btn--primary">
+                    <i class="fas fa-plus"></i>
+                    New issue
+                </button>
+            </div>
+
+            <div class="issues-list">
+                <div class="issue-item" data-status="available">
+                    <div class="issue-status">
+                        <div class="status-indicator available" title="Available - High confidence (95%)">
+                            <span class="traffic-light">🟢</span>
+                        </div>
+                    </div>
+                    <div class="issue-content">
+                        <div class="issue-title">
+                            <i class="fas fa-exclamation-circle issue-icon"></i>
+                            <a href="#">Add dark mode support to dashboard</a>
+                            <div class="issue-labels">
+                                <span class="label enhancement">enhancement</span>
+                                <span class="label good-first">good first issue</span>
+                            </div>
+                        </div>
+                        <div class="issue-meta">
+                            #1247 opened 2 days ago • 3 comments
+                        </div>
+                    </div>
+                    <div class="issue-tooltip">
+                        <div class="tooltip-content">
+                            <h4>🟢 Available (95% confidence)</h4>
+                            <p><strong>Status:</strong> No assignment detected</p>
+                            <p><strong>Last activity:</strong> 2 days ago</p>
+                            <p><strong>Comments:</strong> 3 (no claims found)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="issue-item" data-status="maybe-taken">
+                    <div class="issue-status">
+                        <div class="status-indicator maybe-taken" title="Maybe Taken - Medium confidence (65%)">
+                            <span class="traffic-light">🟡</span>
+                        </div>
+                    </div>
+                    <div class="issue-content">
+                        <div class="issue-title">
+                            <i class="fas fa-bug issue-icon"></i>
+                            <a href="#">Fix responsive layout on mobile devices</a>
+                            <div class="issue-labels">
+                                <span class="label bug">bug</span>
+                                <span class="label css">css</span>
+                            </div>
+                        </div>
+                        <div class="issue-meta">
+                            #1246 opened 3 days ago by johndoe • 8 comments
+                        </div>
+                    </div>
+                    <div class="issue-tooltip">
+                        <div class="tooltip-content">
+                            <h4>🟡 Maybe Taken (65% confidence)</h4>
+                            <p><strong>Status:</strong> Potential claim detected</p>
+                            <p><strong>Last activity:</strong> 5 hours ago</p>
+                            <p><strong>Detected claim:</strong> "I'll work on this over the weekend"</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="issue-item" data-status="taken">
+                    <div class="issue-status">
+                        <div class="status-indicator taken" title="Likely Taken - Low confidence (15%)">
+                            <span class="traffic-light">🔴</span>
+                        </div>
+                    </div>
+                    <div class="issue-content">
+                        <div class="issue-title">
+                            <i class="fas fa-star issue-icon"></i>
+                            <a href="#">Implement OAuth 2.0 authentication</a>
+                            <div class="issue-labels">
+                                <span class="label feature">feature</span>
+                                <span class="label security">security</span>
+                            </div>
+                        </div>
+                        <div class="issue-meta">
+                            #1245 opened 1 week ago by janesmth • 12 comments
+                        </div>
+                    </div>
+                    <div class="issue-tooltip">
+                        <div class="tooltip-content">
+                            <h4>🔴 Likely Taken (15% confidence)</h4>
+                            <p><strong>Status:</strong> Active development detected</p>
+                            <p><strong>Last activity:</strong> 1 hour ago</p>
+                            <p><strong>Linked PR:</strong> #145</p>
+                            <p><strong>Claim:</strong> "Started working on this. PR coming soon."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Individual Issue Detail View -->
+    <div id="issue-detail" class="view-container">
+        <div class="github-container">
+            <div class="github-header">
+                <div class="breadcrumb">
+                    <i class="fab fa-github"></i>
+                    <span>facebook / react</span>
+                </div>
+                <div class="github-tabs">
+                    <a href="#" class="tab">Code</a>
+                    <a href="#" class="tab active">Issues <span class="badge">1.2k</span></a>
+                    <a href="#" class="tab">Pull requests <span class="badge">89</span></a>
+                </div>
+            </div>
+
+            <div class="issue-guard-banner">
+                <div class="banner-content">
+                    <div class="banner-status">
+                        <span class="traffic-light">🟢</span>
+                        <div class="status-text">
+                            <h3>Available to work on</h3>
+                            <p>95% confidence - No assignment detected</p>
+                        </div>
+                    </div>
+                    <button class="expand-details-btn">
+                        <i class="fas fa-chart-line"></i>
+                        Show Details
+                    </button>
+                </div>
+            </div>
+
+            <div class="issue-detail-header">
+                <h1 class="issue-title-large">
+                    Add dark mode support to dashboard
+                    <span class="issue-number">#1247</span>
+                </h1>
+                <div class="issue-state">
+                    <span class="state-badge open">Open</span>
+                    <span class="issue-author">opened 2 days ago by <a href="#">contributor123</a></span>
+                    <span class="issue-stats">• 3 comments</span>
+                </div>
+            </div>
+
+            <div class="issue-guard-details collapsed">
+                <div class="details-grid">
+                    <div class="detail-card">
+                        <h4><i class="fas fa-percentage"></i> Confidence Score</h4>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" style="width: 95%"></div>
+                            <span class="confidence-text">95%</span>
+                        </div>
+                    </div>
+                    <div class="detail-card">
+                        <h4><i class="fas fa-clock"></i> Activity Timeline</h4>
+                        <ul class="activity-list">
+                            <li>Issue opened 2 days ago</li>
+                            <li>3 comments (no claims)</li>
+                            <li>No assignment detected</li>
+                        </ul>
+                    </div>
+                    <div class="detail-card">
+                        <h4><i class="fas fa-search"></i> Analysis Results</h4>
+                        <ul class="analysis-list">
+                            <li class="positive">✓ No "working on" keywords found</li>
+                            <li class="positive">✓ No linked pull requests</li>
+                            <li class="positive">✓ No recent commits related</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="issue-body">
+                <div class="issue-description">
+                    <p>We need to implement dark mode support for the main dashboard. This should include:</p>
+                    <ul>
+                        <li>Toggle switch in user preferences</li>
+                        <li>Dark color scheme for all components</li>
+                        <li>Persistence across sessions</li>
+                    </ul>
+                    <p>This is a great first issue for new contributors!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Extension Popup View -->
+    <div id="extension-popup" class="view-container">
+        <div class="popup-container">
+            <div class="popup-header">
+                <div class="popup-logo">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>IssueGuard</span>
+                </div>
+                <div class="popup-status">
+                    <span class="status-dot active"></span>
+                    <span>Active</span>
+                </div>
+            </div>
+
+            <div class="popup-stats">
+                <div class="stat-card">
+                    <div class="stat-number">1,247</div>
+                    <div class="stat-label">Issues Analyzed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">38</div>
+                    <div class="stat-label">Hours Saved</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">94.2%</div>
+                    <div class="stat-label">Accuracy Rate</div>
+                </div>
+            </div>
+
+            <div class="popup-quick-settings">
+                <h4>Quick Settings</h4>
+                <div class="setting-toggle">
+                    <span>Show confidence scores</span>
+                    <div class="toggle-switch active">
+                        <div class="toggle-slider"></div>
+                    </div>
+                </div>
+                <div class="setting-toggle">
+                    <span>Enable notifications</span>
+                    <div class="toggle-switch active">
+                        <div class="toggle-slider"></div>
+                    </div>
+                </div>
+                <div class="setting-toggle">
+                    <span>Auto-refresh status</span>
+                    <div class="toggle-switch">
+                        <div class="toggle-slider"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="popup-actions">
+                <button class="btn--secondary btn--full-width">
+                    <i class="fas fa-cog"></i>
+                    Open Settings
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings View -->
+    <div id="settings" class="view-container">
+        <div class="settings-container">
+            <div class="settings-header">
+                <h1><i class="fas fa-cog"></i> IssueGuard Settings</h1>
+                <p>Configure how IssueGuard analyzes and displays issue availability</p>
+            </div>
+
+            <div class="settings-content">
+                <div class="settings-section">
+                    <h3>Detection Sensitivity</h3>
+                    <div class="sensitivity-slider">
+                        <label>Conservative</label>
+                        <div class="slider-container">
+                            <input type="range" class="slider" min="1" max="3" value="2">
+                            <div class="slider-labels">
+                                <span>Conservative</span>
+                                <span class="active">Balanced</span>
+                                <span>Aggressive</span>
+                            </div>
+                        </div>
+                        <label>Aggressive</label>
+                    </div>
+                    <p class="setting-description">Balanced mode provides the best accuracy for most repositories</p>
+                </div>
+
+                <div class="settings-section">
+                    <h3>Display Preferences</h3>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" checked>
+                            <span class="checkmark"></span>
+                            Show confidence scores
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" checked>
+                            <span class="checkmark"></span>
+                            Enable hover tooltips
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox">
+                            <span class="checkmark"></span>
+                            Show activity timeline
+                        </label>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3>Custom Keywords</h3>
+                    <div class="keywords-input">
+                        <div class="keyword-tags">
+                            <span class="keyword-tag">working on <i class="fas fa-times"></i></span>
+                            <span class="keyword-tag">taking this <i class="fas fa-times"></i></span>
+                            <span class="keyword-tag">assigned myself <i class="fas fa-times"></i></span>
+                        </div>
+                        <input type="text" placeholder="Add custom keyword..." class="form-control">
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3>Notifications</h3>
+                    <div class="notification-settings">
+                        <label class="checkbox-label">
+                            <input type="checkbox" checked>
+                            <span class="checkmark"></span>
+                            Notify when issues become available
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox">
+                            <span class="checkmark"></span>
+                            Weekly summary reports
+                        </label>
+                    </div>
+                </div>
+
+                <div class="settings-actions">
+                    <button class="btn--primary">Save Settings</button>
+                    <button class="btn--secondary">Reset to Defaults</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

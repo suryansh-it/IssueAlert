@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>IssueAlert - Advanced Settings</title>
+    <link rel="stylesheet" href="css/options.css" />
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="icons/image.png" alt="IssueAlert Logo and Name" class="logo-image"
+                        style="height:64px; width:auto; display:block;" />
+                    <div>
+                        <h1>IssueAlert</h1>
+                        <p>Advanced Settings</p>
+                    </div>
+                </div>
+                <div class="header-stats">
+                    <div class="stat">
+                        <span class="stat-number" id="total-analyzed">0</span>
+                        <span class="stat-label">Issues Analyzed</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" id="total-saved">0h</span>
+                        <span class="stat-label">Time Saved</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Detection Settings -->
+            <section class="settings-card">
+                <h2>Detection Settings</h2>
+
+                <div class="setting-group">
+                    <label for="sensitivity-select">Detection Sensitivity</label>
+                    <select id="sensitivity-select" class="select-input">
+                        <option value="conservative">Conservative - Only obvious assignments</option>
+                        <option value="balanced" selected>Balanced - Good accuracy and coverage</option>
+                        <option value="aggressive">Aggressive - Catches subtle claims</option>
+                    </select>
+                    <p class="setting-description">
+                        Controls how strict the extension is when detecting issue assignments.
+                    </p>
+                </div>
+
+                <div class="setting-group">
+                    <label for="stale-threshold">Stale Assignment Threshold</label>
+                    <div class="input-with-unit">
+                        <input type="number" id="stale-threshold" value="30" min="1" max="365" class="number-input" />
+                        <span class="input-unit">days</span>
+                    </div>
+                    <p class="setting-description">
+                        Assignment claims older than this will be considered stale and less reliable.
+                    </p>
+                </div>
+
+                <div class="setting-group">
+                    <label for="github-token">GitHub Token (optional)</label>
+                    <input type="password" id="github-token" placeholder="ghp_..." class="text-input" />
+                    <p class="setting-description">
+                        Optional: Add a GitHub token to increase API limits and improve accuracy (stored locally).
+                    </p>
+                </div>
+
+                <div class="setting-group">
+                    <label class="checkbox-group">
+                        <input type="checkbox" id="use-local-nlp" class="checkbox" />
+                        <span class="checkbox-custom"></span>
+                        <span class="checkbox-label">Use local NLP service (http://127.0.0.1:5123)</span>
+                    </label>
+                    <p class="setting-description">
+                        Optional: Blend in advanced NLP from the local microservice if running.
+                    </p>
+                </div>
+
+                <div class="setting-group">
+                    <label class="checkbox-group">
+                        <input type="checkbox" id="ignore-maintainers" class="checkbox" />
+                        <span class="checkbox-custom"></span>
+                        <span class="checkbox-label">Ignore maintainer assignments</span>
+                    </label>
+                    <p class="setting-description">
+                        Don't flag issues as "taken" when claimed by repository maintainers.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Custom Keywords -->
+            <section class="settings-card">
+                <h2>Custom Keywords</h2>
+
+                <div class="setting-group">
+                    <label for="custom-keywords">Assignment Keywords</label>
+                    <div class="keywords-container">
+                        <div class="keywords-list" id="keywords-list">
+                            <!-- Keywords will be populated here -->
+                        </div>
+                        <div class="keyword-input-container">
+                            <input type="text" id="keyword-input" placeholder="Add custom keyword..."
+                                class="text-input" />
+                            <button id="add-keyword" class="btn btn-secondary">Add</button>
+                        </div>
+                    </div>
+                    <p class="setting-description">
+                        Add custom phrases that indicate someone is working on an issue.
+                    </p>
+                </div>
+
+                <div class="setting-group">
+                    <h3>Default Keywords</h3>
+                    <div class="default-keywords">
+                        <span class="keyword-tag readonly">I'll take this</span>
+                        <span class="keyword-tag readonly">working on it</span>
+                        <span class="keyword-tag readonly">assigned myself</span>
+                        <span class="keyword-tag readonly">taking this</span>
+                        <span class="keyword-tag readonly">I'll fix this</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Display Settings -->
+            <section class="settings-card">
+                <h2>Display Settings</h2>
+
+                <div class="setting-group">
+                    <label class="checkbox-group">
+                        <input type="checkbox" id="show-confidence" class="checkbox" checked />
+                        <span class="checkbox-custom"></span>
+                        <span class="checkbox-label">Show confidence percentages</span>
+                    </label>
+                    <p class="setting-description">
+                        Display confidence scores next to availability indicators.
+                    </p>
+                </div>
+
+                <div class="setting-group">
+                    <label class="checkbox-group">
+                        <input type="checkbox" id="enable-tooltips" class="checkbox" checked />
+                        <span class="checkbox-custom"></span>
+                        <span class="checkbox-label">Enable detailed tooltips</span>
+                    </label>
+                    <p class="setting-description">
+                        Show detailed information when hovering over status indicators.
+                    </p>
+                </div>
+
+                <div class="setting-group">
+                    <label class="checkbox-group">
+                        <input type="checkbox" id="show-inline-why" class="checkbox" />
+                        <span class="checkbox-custom"></span>
+                        <span class="checkbox-label">Show inline "Why?" toggle on issue rows</span>
+                    </label>
+                    <p class="setting-description">
+                        Display a small button next to the indicator to reveal reasoning.
+                    </p>
+                </div>
+
+                <div class="setting-group">
+                    <label class="checkbox-group">
+                        <input type="checkbox" id="inline-why-on-hover" class="checkbox" />
+                        <span class="checkbox-custom"></span>
+                        <span class="checkbox-label">Open inline reasoning when hovering the indicator</span>
+                    </label>
+                    <p class="setting-description">
+                        On hover, expand the inline reasoning panel instead of showing a tooltip.
+                    </p>
+                </div>
+
+                <div class="setting-group">
+                    <label class="checkbox-group">
+                        <input type="checkbox" id="auto-expand-reasoning-once" class="checkbox" />
+                        <span class="checkbox-custom"></span>
+                        <span class="checkbox-label">Auto-expand reasoning for the first visible issue per page</span>
+                    </label>
+                    <p class="setting-description">
+                        Helpful for quickly seeing the kind of signals used without clicking.
+                    </p>
+                </div>
+
+                <div class="setting-group">
+                    <label for="indicator-position">Indicator Position</label>
+                    <select id="indicator-position" class="select-input">
+                        <option value="right">Right of title</option>
+                        <option value="left">Left of title</option>
+                        <option value="inline">Inline with title</option>
+                    </select>
+                    <p class="setting-description">
+                        Choose where to display availability indicators on issue lists.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Notifications -->
+            <section class="settings-card">
+                <h2>Notifications</h2>
+
+                <div class="setting-group">
+                    <label class="checkbox-group">
+                        <input type="checkbox" id="enable-notifications" class="checkbox" checked />
+                        <span class="checkbox-custom"></span>
+                        <span class="checkbox-label">Enable notifications</span>
+                    </label>
+                    <p class="setting-description">
+                        Get notified about important extension events and updates.
+                    </p>
+                </div>
+
+                <div class="setting-group">
+                    <label class="checkbox-group">
+                        <input type="checkbox" id="notify-available" class="checkbox" />
+                        <span class="checkbox-custom"></span>
+                        <span class="checkbox-label">Notify when issues become available</span>
+                    </label>
+                    <p class="setting-description">
+                        Get notified when previously taken issues become available again.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Data & Privacy -->
+            <section class="settings-card">
+                <h2>Data & Privacy</h2>
+
+                <div class="setting-group">
+                    <label class="checkbox-group">
+                        <input type="checkbox" id="anonymous-analytics" class="checkbox" />
+                        <span class="checkbox-custom"></span>
+                        <span class="checkbox-label">Share anonymous usage analytics</span>
+                    </label>
+                    <p class="setting-description">
+                        Help improve IssueAlert by sharing anonymous usage statistics.
+                    </p>
+                </div>
+
+                <div class="setting-group">
+                    <div class="action-buttons">
+                        <button id="clear-cache" class="btn btn-secondary">
+                            <span class="btn-icon">🗑️</span>
+                            Clear Cache
+                        </button>
+                        <button id="export-settings" class="btn btn-secondary">
+                            <span class="btn-icon">📤</span>
+                            Export Settings
+                        </button>
+                        <button id="import-settings" class="btn btn-secondary">
+                            <span class="btn-icon">📥</span>
+                            Import Settings
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p>IssueAlert v1.0.0</p>
+                    <p>Made with ❤️ for open source contributors</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#" id="view-github" class="footer-link">GitHub</a>
+                    <a href="#" id="report-issue" class="footer-link">Report Issue</a>
+                    <a href="#" id="view-changelog" class="footer-link">Changelog</a>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Save Button (Fixed) -->
+        <div class="save-bar">
+            <button id="save-all-settings" class="btn btn-primary">
+                <span class="btn-icon">💾</span>
+                Save All Settings
+            </button>
+        </div>
+
+        <!-- Status Messages -->
+        <div class="toast" id="toast" style="display: none;">
+            <span class="toast-icon"></span>
+            <span class="toast-text"></span>
+        </div>
+    </div>
+    <script src="js/options.js"></script>
+</body>
+
+</html>

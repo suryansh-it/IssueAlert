@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "IssueAlert - GitHub Issue Availability Tracker",
+  "version": "1.0.0",
+  "description": "Stop clicking on taken issues. Shows GitHub issue availability before you click.",
+  "permissions": [
+    "activeTab",
+    "storage",
+  "scripting",
+  "notifications"
+  ],
+  "host_permissions": [
+    "https://api.github.com/*"
+  ],
+  "content_scripts": [
+    {
+  "matches": ["https://github.com/*"],
+      "js": ["js/content_script.js"],
+      "css": ["css/content.css"],
+      "run_at": "document_end"
+    }
+  ],
+  "background": {
+    "service_worker": "js/background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "IssueAlert Settings",
+    "default_icon": {
+      
+      "1024": "icons/icon1.png"
+    }
+  },
+  "options_page": "options.html",
+  "icons": {
+   
+    "1024": "icons/icon1.png"
+  }
+}

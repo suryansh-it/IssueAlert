@@ -1,0 +1,16 @@
+{
+  "name": "issuealert-extension",
+  "version": "1.0.0",
+  "description": "GitHub Issue Availability Tracker - Stop clicking on taken issues",
+  "author": "IssueAlert Team",
+  "license": "MIT",
+  "keywords": ["github", "issues", "chrome-extension", "productivity", "open-source"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/issuealert/extension"
+  },
+  "scripts": {
+    "build": "echo 'No build step required - pure JavaScript extension'",
+    "package": "zip -r issuealert-v1.0.0.zip . -x '*.git*' '*.DS_Store' 'node_modules/*' 'package*.json'"
+  }
+}

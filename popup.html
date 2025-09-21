@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>IssueAlert Settings</title>
+    <link rel="stylesheet" href="css/popup.css" />
+</head>
+
+<body>
+    <div class="popup-container">
+        <!-- Header -->
+        <div class="popup-header" style="display: flex; align-items: center;">
+            <div class="logo"
+                style="display: flex; align-items: center; height: 80px; max-width: 100%; padding: 0; overflow: hidden;">
+                <img src="icons/image.png" alt="IssueAlert Logo and Name" class="logo-image"
+                    style="height: 50px; width:auto; display:block; margin:0; padding:0; object-fit:cover; object-position:left center;" />
+            </div>
+            <div class="version">v1.0.0</div>
+        </div>
+
+        <!-- Stats Dashboard -->
+        <div class="stats-section">
+            <div class="stat-item">
+                <div class="stat-number" id="issues-analyzed">0</div>
+                <div class="stat-label">Issues Analyzed</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="time-saved">0</div>
+                <div class="stat-label">Hours Saved</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="accuracy-rate">95%</div>
+                <div class="stat-label">Accuracy</div>
+            </div>
+        </div>
+
+        <!-- Quick Settings -->
+        <div class="settings-section">
+            <h3>Quick Settings</h3>
+
+            <div class="setting-item">
+                <label for="sensitivity-slider">Detection Sensitivity</label>
+                <div class="slider-container">
+                    <span class="slider-label">Conservative</span>
+                    <input type="range" id="sensitivity-slider" min="1" max="3" value="2" class="slider" />
+                    <span class="slider-label">Aggressive</span>
+                </div>
+            </div>
+
+            <div class="setting-item">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="show-confidence" checked />
+                    <span class="checkmark"></span>
+                    Show confidence scores
+                </label>
+            </div>
+
+            <div class="setting-item">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="enable-notifications" checked />
+                    <span class="checkmark"></span>
+                    Enable notifications
+                </label>
+            </div>
+
+            <div class="setting-item">
+                <label for="stale-threshold">Stale threshold (days)</label>
+                <input type="number" id="stale-threshold" value="30" min="1" max="90" class="number-input" />
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="actions-section">
+            <button class="btn btn-primary" id="save-settings">
+                <span class="btn-icon">💾</span>
+                Save Settings
+            </button>
+            <button class="btn btn-secondary" id="clear-cache">
+                <span class="btn-icon">🗑️</span>
+                Clear Cache
+            </button>
+        </div>
+
+        <!-- Footer -->
+        <div class="popup-footer">
+            <div class="footer-links">
+                <a href="#" id="open-options" class="footer-link">Advanced Settings</a>
+                <a href="#" id="view-github" class="footer-link">GitHub</a>
+            </div>
+        </div>
+
+        <!-- Status Messages -->
+        <div class="status-message" id="status-message" style="display: none;">
+            <span class="status-icon"></span>
+            <span class="status-text"></span>
+        </div>
+    </div>
+    <script src="js/popup.js"></script>
+</body>
+
+</html>
